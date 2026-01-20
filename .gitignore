@@ -1,0 +1,9 @@
+.env
+.env.docker
+
+# Air temporary files
+tmp/
+build-errors.log
+
+# Binary output
+city-searcher
