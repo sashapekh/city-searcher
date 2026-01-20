@@ -38,3 +38,6 @@ The project follows a standard Go project structure:
 - Main dependencies are Fiber v3 (web framework) and GORM with PostgreSQL driver
 
 Note: The codebase is in early development with minimal implementation.
+
+NOTE: each code what you suggested to paste - not paste if i not ask you. I need learn , and all code what you want add i must add by myself. 
+Because oi learned and need understand each logic

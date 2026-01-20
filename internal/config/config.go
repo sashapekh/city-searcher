@@ -4,6 +4,7 @@ type Config struct {
 	RedisConfig
 	ElasticConfig
 	PostresConfig
+	LoggerConfig
 }
 
 func LoadConfig() Config {
@@ -11,5 +12,6 @@ func LoadConfig() Config {
 		RedisConfig:   NewRedisConfig(),
 		ElasticConfig: NewElasticConfig(),
 		PostresConfig: NewPostresConfig(),
+		LoggerConfig:  NewLoggerConfig(),
 	}
 }

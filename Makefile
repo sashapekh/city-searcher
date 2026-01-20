@@ -1,4 +1,4 @@
-.PHONY: help up down restart logs ps clean build run test air install-air
+.PHONY: help up down restart logs ps clean build run test air install-air grafana-open prometheus-open
 
 # Load environment variables from .env.docker
 include .env.docker
@@ -21,8 +21,13 @@ help:
 	@echo "  make postgres-logs   - View PostgreSQL logs"
 	@echo "  make redis-logs      - View Redis logs"
 	@echo "  make elastic-logs    - View Elasticsearch logs"
+	@echo "  make prometheus-logs - View Prometheus logs"
+	@echo "  make loki-logs       - View Loki logs"
+	@echo "  make grafana-logs    - View Grafana logs"
 	@echo "  make postgres-cli    - Connect to PostgreSQL CLI"
 	@echo "  make redis-cli       - Connect to Redis CLI"
+	@echo "  make grafana-open    - Open Grafana in browser (localhost:3000)"
+	@echo "  make prometheus-open - Open Prometheus in browser (localhost:9090)"
 	@echo "  make build           - Build Go application"
 	@echo "  make run             - Run Go application"
 	@echo "  make air             - Run Go application with hot reload (Air)"
@@ -68,12 +73,31 @@ redis-logs:
 elastic-logs:
 	$(DOCKER_COMPOSE) logs -f elasticsearch
 
+prometheus-logs:
+	$(DOCKER_COMPOSE) logs -f prometheus
+
+loki-logs:
+	$(DOCKER_COMPOSE) logs -f loki
+
+grafana-logs:
+	$(DOCKER_COMPOSE) logs -f grafana
+
 # CLI access
 postgres-cli:
 	$(DOCKER_COMPOSE) exec postgres psql -U cityuser -d citydb
 
 redis-cli:
 	$(DOCKER_COMPOSE) exec redis redis-cli
+
+# Monitoring UI access
+grafana-open:
+	@echo "Opening Grafana at http://localhost:3000"
+	@echo "Login: admin / Password: admin"
+	@which xdg-open > /dev/null && xdg-open http://localhost:3000 || open http://localhost:3000 || echo "Please open http://localhost:3000 in your browser"
+
+prometheus-open:
+	@echo "Opening Prometheus at http://localhost:9090"
+	@which xdg-open > /dev/null && xdg-open http://localhost:9090 || open http://localhost:9090 || echo "Please open http://localhost:9090 in your browser"
 
 # Go application commands
 deps:

@@ -7,3 +7,6 @@ build-errors.log
 
 # Binary output
 city-searcher
+
+# Grafana dashboards data (optional - видаліть якщо хочете зберігати custom dashboards)
+config/grafana/provisioning/dashboards/json/

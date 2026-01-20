@@ -1,0 +1,40 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'city-searcher'
+    environment: 'dev'
+
+# Alertmanager configuration (optional, можна додати пізніше)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: []
+
+# Правила для алертів (optional)
+# rule_files:
+#   - "alerts/*.yml"
+
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Go application metrics
+  # Додай цей endpoint у свій Go додаток (наприклад через prometheus/client_golang)
+  - job_name: 'city-searcher-app'
+    static_configs:
+      - targets: ['host.docker.internal:8080']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  # PostgreSQL metrics (потребує postgres_exporter)
+  # - job_name: 'postgres'
+  #   static_configs:
+  #     - targets: ['postgres-exporter:9187']
+
+  # Redis metrics (потребує redis_exporter)
+  # - job_name: 'redis'
+  #   static_configs:
+  #     - targets: ['redis-exporter:9121']
